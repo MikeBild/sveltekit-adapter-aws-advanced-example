@@ -2,7 +2,7 @@
 
 A SvelteKit application with prerendered pages, a service worker and a server-rendered DynamoDB table at `/data`.
 
-Use Node.js 24. The npm lockfile pins the [adapter v5.0.0 release archive](https://github.com/MikeBild/sveltekit-adapter-aws/releases/tag/v5.0.0). A local build writes AWS deployment artifacts to `build/`.
+Use Node.js 24. The npm lockfile pins the [adapter v5.0.1 release archive](https://github.com/MikeBild/sveltekit-adapter-aws/releases/tag/v5.0.1). A local build writes AWS deployment artifacts to `build/`.
 
 ```sh
 npm ci
