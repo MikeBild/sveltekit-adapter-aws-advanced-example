@@ -1,21 +1,25 @@
 <script lang="ts">
-	import Header from '$lib/header/Header.svelte';
+	import Header from '../lib/header/Header.svelte';
 	import '../app.css';
+	let { children } = $props();
 </script>
 
 <svelte:head>
 	<link rel="manifest" href="/manifest.webmanifest" />
 	<link rel="apple-touch-icon" href="/pwa-logo-512.png" />
-	<meta name="SvelteKit Adapter AWS Advanced Demo" content="The all new SvelteKit Adapter AWS Advanced Demo PWA" />
+	<meta
+		name="SvelteKit Adapter AWS Advanced Demo"
+		content="The all new SvelteKit Adapter AWS Advanced Demo PWA"
+	/>
 	<meta name="apple-mobile-web-app-capable" content="yes" />
 	<meta name="msapplication-TileColor" content="#00aba9" />
 	<meta name="theme-color" content="#bee0da" />
-</svelte:head>	
+</svelte:head>
 
 <Header />
 
 <main>
-	<slot />
+	{@render children()}
 </main>
 
 <footer>

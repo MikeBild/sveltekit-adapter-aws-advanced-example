@@ -6,35 +6,34 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"package": "svelte-kit package",
 		"test": "playwright test",
-		"check": "svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-check --tsconfig ./tsconfig.json --watch",
-		"lint": "prettier --check --plugin-search-dir=. .",
-		"format": "prettier --write --plugin-search-dir=. .",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc --noEmit -p src/service-worker",
+		"lint": "prettier --check .",
+		"format": "prettier --write .",
+		"deploy": "sveltekit-aws-deploy",
 		"destroy": "destroy"
 	},
 	"devDependencies": {
-		"@playwright/test": "1.26.0",
-		"@sveltejs/kit": "1.0.0-next.499",
-		"@types/cookie": "0.5.1",
-		"aws-cdk": "2.43.0",
-		"aws-cdk-lib": "2.43.0",
-		"constructs": "10.1.110",
-		"prettier": "2.7.1",
-		"prettier-plugin-svelte": "2.7.0",
-		"svelte": "3.50.1",
-		"svelte-check": "2.9.0",
-		"svelte-preprocess": "4.10.7",
-		"sveltekit-adapter-aws": "4.2.15",
-		"tslib": "2.4.0",
-		"typescript": "4.8.3",
-		"vite": "3.1.3"
+		"@playwright/test": "1.65.1",
+		"@sveltejs/kit": "3.4.1",
+		"@sveltejs/vite-plugin-svelte": "7.3.2",
+		"@types/node": "26.6.11",
+		"aws-cdk": "2.1149.0",
+		"prettier": "3.10.1",
+		"prettier-plugin-svelte": "4.2.0",
+		"svelte": "5.59.2",
+		"svelte-check": "4.7.8",
+		"sveltekit-adapter-aws": "https://github.com/MikeBild/sveltekit-adapter-aws/releases/download/v5.0.0/sveltekit-adapter-aws-5.0.0.tgz",
+		"typescript": "6.0.3",
+		"vite": "8.4.0",
+		"aws-cdk-lib": "2.278.0"
 	},
 	"type": "module",
 	"dependencies": {
-		"@fontsource/fira-mono": "4.5.9",
-		"aws-sdk": "2.1222.0",
-		"cookie": "0.5.0"
+		"@fontsource/fira-mono": "5.3.0",
+		"@aws-sdk/client-dynamodb": "3.1181.0"
+	},
+	"engines": {
+		"node": ">=24"
 	}
 }

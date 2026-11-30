@@ -3,6 +3,7 @@ import { RemovalPolicy, Stack, CfnOutput, aws_dynamodb } from 'aws-cdk-lib';
 export class DynamoDBStack extends Stack {
 	table;
 
+	/** @param {import('constructs').Construct} scope @param {string} id @param {import('aws-cdk-lib').StackProps} props */
 	constructor(scope, id, props) {
 		super(scope, id, props);
 
@@ -20,8 +21,6 @@ export class DynamoDBStack extends Stack {
 			timeToLiveAttribute: 'expiresAt',
 			removalPolicy: RemovalPolicy.DESTROY
 		});
-
-		this.table.grantReadWriteData(props.serverHandler);
 
 		new CfnOutput(this, 'tableName', { value: this.table.tableName });
 	}

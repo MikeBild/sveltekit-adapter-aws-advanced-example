@@ -2,9 +2,9 @@
 	"short_name": "SK AWS",
 	"name": "SvelteKit AWS Demo",
 	"start_url": "/",
-    "scope": "/",
+	"scope": "/",
 	"icons": [
-        {
+		{
 			"src": "pwa-logo-512.png",
 			"type": "image/png",
 			"sizes": "512x512",

@@ -1,23 +1,16 @@
+import { defineConfig } from 'vite';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { adapter } from 'sveltekit-adapter-aws';
 
-/** @type {import('vite').UserConfig} */
-export default {
+export default defineConfig({
 	plugins: [
-		sveltekit(),
-
-		// <workaround for https://github.com/sveltejs/kit/issues/5843>
-		{
-			config(config) {
-				if (config.build.rollupOptions.output) {
-					const original = config.build.rollupOptions.output.assetFileNames;
-					config.build.rollupOptions.output.assetFileNames = (assetInfo) => {
-						const match = assetInfo.name.match(/\/\+(.*)\.css$/);
-						return match ? original.replace('[name]', match[1]) : original;
-					};
-				}
-				return config;
-			}
-		}
-		// </workaround>
+		sveltekit({
+			inlineStyleThreshold: 8096,
+			prerender: { crawl: false },
+			adapter: adapter({
+				stackName: 'sveltekit-adapter-aws-advanced-app',
+				cdkProjectPath: 'infrastructure/deploy.js'
+			})
+		})
 	]
-};
+});

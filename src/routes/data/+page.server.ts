@@ -1,13 +1,16 @@
-import AWS from 'aws-sdk';
-import { TABLENAME } from '$env/static/private';
+import { DynamoDBClient, paginateScan } from '@aws-sdk/client-dynamodb';
+import type { PageServerLoad } from './$types';
 
-export async function load() {
-	const ddb = new AWS.DynamoDB();
-	const result = await ddb.scan({ TableName: TABLENAME! }).promise();
-
-	return {
-		items: result.Items?.map(({ id, type }: any) => ({ id: id.S, type: type.S })).sort(
-			(a: any, b: any) => a.id - b.id
-		)
-	};
-}
+const client = new DynamoDBClient({});
+export const load: PageServerLoad = async () => {
+	const table = process.env.TABLENAME;
+	const items: { id: string; type: string }[] = [];
+	if (table) {
+		for await (const page of paginateScan({ client }, { TableName: table })) {
+			for (const item of page.Items ?? []) {
+				if (item.id?.S && item.type?.S) items.push({ id: item.id.S, type: item.type.S });
+			}
+		}
+	}
+	return { items: items.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true })) };
+};

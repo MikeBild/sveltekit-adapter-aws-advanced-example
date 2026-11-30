@@ -1,5 +1,6 @@
 <script lang="ts">
-	export let data = { items: [] };
+	import type { PageProps } from './$types';
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -21,7 +22,6 @@
 				</tr>
 			{/each}
 		</tbody>
-		<table />
 	</table>
 </div>
 
